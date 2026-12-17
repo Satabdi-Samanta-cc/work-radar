@@ -69,5 +69,15 @@ A running record of how WorkRadar was built with AI assistance.
 **A real bug found by testing**
 - In development, the startup data load ran twice and the slower copy could overwrite a setting the visitor had just clicked (the theme sometimes flipped back). The load now runs once, and an older load can never overwrite newer state.
 
-## Steps 6 to 8
-To be filled in as they are completed.
+## Step 6 to 8: GitHub, Vercel and live testing (done)
+**What AI did**
+- Set up Git, scanned every file for secrets before committing (none found; only `.env.example` with names is in the repo), created the public repository `work-radar` and pushed.
+- Re-ran the full test suite against the live site: 38 of 38 checks pass at desktop and phone widths, no browser console errors, and a real Claude briefing and draft work on the live site.
+
+**What I (the product manager) did**
+- Imported the repository on Vercel and copied the three environment variables from `.env.local` into Vercel myself, so no key ever passed through the AI chat.
+
+**Decisions and trade-offs**
+- Public repository: it shows the work, and is safe because all secrets live only in `.env.local` and Vercel. The Supabase "publishable" key is designed to be public; the data is protected by Row Level Security, not by hiding that key.
+- A change is saved in the background. If someone hard-reloads the page in the first second after clicking, the save may not finish. Normal navigation inside the app is not affected.
+- Left for later (out of scope for the MVP): live integrations with Slack, Jira, GitHub and email, real sign-in, push and email notifications.

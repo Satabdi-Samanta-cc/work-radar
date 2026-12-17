@@ -4,7 +4,7 @@ A manager's morning view of their team's work. In under two minutes, a manager c
 
 This is a demo with sample data. The demo user is **Priya Nair**, Engineering Manager of the Checkout team (8 engineers), with 12 fictional work items.
 
-**Live site:** _added after the Vercel deploy (step 8)_
+**Live site:** https://work-radar-sigma.vercel.app (click "Log in as Priya Nair")
 
 ## What it does
 
